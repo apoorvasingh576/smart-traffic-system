@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Smart Traffic Detection System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        🚦 Smart Traffic Detection and Adaptive Signal Management System
+    </h1>
+
+    <h2>Traffic Camera Feed</h2>
+
+    <h3>Original Traffic Image</h3>
+
+    <img src="{{ url_for('static', filename='traffic.jpg') }}"
+     width="500">
+
+    <br><br>
+
+    <h3>AI Vehicle Detection Output</h3>
+
+    <img src="{{ url_for('static',
+    filename='detected_traffic.jpg') }}"
+    width="500">
+
+    <h2>Traffic Analysis</h2>
+
+    <p>
+        <b>Detected Vehicles:</b>
+        {{ vehicles }}
+    </p>
+
+    <p>
+        <b>Traffic Density:</b>
+        {{ density }}
+    </p>
+
+    <p>
+        <b>Alert:</b>
+        {{ alert }}
+    </p>
+
+    <div class="traffic-light">
+
+        <div class="red"></div>
+
+        <div class="yellow"></div>
+
+        <div class="green"></div>
+
+    </div>
+
+    <h2>
+        🚗 Green Signal Time:
+        {{ green_time }} seconds
+    </h2>
+
+</div>
+
+</body>
+</html>
